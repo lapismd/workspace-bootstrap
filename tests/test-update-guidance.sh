@@ -62,5 +62,7 @@ fi
 
 grep -Fq 'jj --config signing.behavior=drop commit -m' \
   "$repo_root/templates/workspace/AGENTS.md" || fail "signing fallback missing"
+grep -Fq 'jj workspace forget <name>' \
+  "$repo_root/templates/workspace/AGENTS.md" || fail "merged workspace deletion missing"
 
 printf 'guidance update tests passed\n'
