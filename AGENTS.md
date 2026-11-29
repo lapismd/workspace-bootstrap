@@ -17,6 +17,8 @@ dependency installation, builds, publication, or deployment.
   `AGENTS.md`: preview by default, require `--apply`, and back up existing content.
 - Cleanup defaults to preview. Only direct sibling workspaces with exact native
   ancestry may be quarantined. Never infer squash-merge equivalence.
+- Shared guidance tells agents to delete a workspace after its work is merged
+  and the checkout is clean and contained in the fetched trunk.
 - Quarantine preserves complete directories and workspace registrations.
   Permanent deletion requires an exact batch ID and explicit `--apply`.
 - Run `./scripts/verify.sh` before committing. Keep workflow actions pinned.

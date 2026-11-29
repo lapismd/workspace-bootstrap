@@ -176,6 +176,20 @@ this shared file uncommitted.
 If the owning repository has overlapping uncommitted work that prevents a safe
 change, report the conflict and stop. Do not substitute a consumer workaround.
 
+## Delete merged workspaces
+
+When work in a Jujutsu workspace is merged and complete, delete that stale
+workspace. Do not leave the merged checkout on disk.
+
+Fetch the remote trunk first. Delete the workspace only when its live working
+copy is clean and every non-empty commit is already in that fetched trunk.
+From the canonical checkout, run `jj workspace forget <name>`, then remove the
+workspace directory. Never delete the canonical checkout.
+
+Leave the workspace in place when it still has uncommitted changes, a
+conflict, a protecting local bookmark, or any commit outside the fetched
+trunk. Do not treat a squash merge as exact ancestry.
+
 ## 1Password signing delays
 
 If 1Password Git signing delays, hangs, or fails during a commit, bypass signing
