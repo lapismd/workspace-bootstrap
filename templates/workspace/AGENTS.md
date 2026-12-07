@@ -209,6 +209,13 @@ and follow each target repository's own `AGENTS.md` and specification rules.
    repositories for an existing peer name, excluding `node_modules`, generated
    books, and archives.
 
+### Publishing a plugin
+
+To release a plugin to npm and the Lapis plugin registry (first manual publish,
+trusted publishing, approval environments, registry signing and the bots and
+repositories involved), follow
+`workspace-bootstrap/docs/plugin-publishing.md`.
+
 ## Standing commit request
 
 This is a standing request for every repository and package under this

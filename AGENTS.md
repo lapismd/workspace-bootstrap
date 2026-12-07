@@ -25,3 +25,5 @@ dependency installation, builds, publication, or deployment.
 - Do not add secrets, credential-bearing URLs, publishing, or deployment.
 - Onboarding a new sibling repository touches several organization inventories;
   keep the checklist in `templates/workspace/AGENTS.md` current when one changes.
+- `docs/plugin-publishing.md` is the runbook for publishing a plugin to npm and
+  the plugin registry; the shared template links to it. Keep the two in step.
