@@ -90,14 +90,14 @@ for repository in stevejuma/jujutsu-skills stevejuma/jj-sample-repo; do
   fi
 done
 active_count=$(printf '%s\n' "$list_output" | awk 'NR > 1 { count++ } END { print count + 0 }')
-[ "$active_count" -eq 25 ] || fail "active list count was $active_count"
+[ "$active_count" -eq 26 ] || fail "active list count was $active_count"
 all_count=$(cd "$repo_root" && ./bootstrap.sh --profile all --list | awk 'NR > 1 { count++ } END { print count + 0 }')
-[ "$all_count" -eq 33 ] || fail "all list count was $all_count"
+[ "$all_count" -eq 34 ] || fail "all list count was $all_count"
 
 dry_root=$temporary/dry
 mkdir "$dry_root"
 dry_output=$(run_bootstrap "$dry_root" --dry-run)
-printf '%s\n' "$dry_output" | grep -q 'summary: cloned=25 verified=0 initialized=25 failed=0' ||
+printf '%s\n' "$dry_output" | grep -q 'summary: cloned=26 verified=0 initialized=26 failed=0' ||
   fail "unexpected dry-run summary"
 [ ! -e "$dry_root/lapis-notes" ] || fail "dry run created a checkout"
 [ ! -e "$dry_root/AGENTS.md" ] || fail "dry run installed configuration"
@@ -122,16 +122,16 @@ done
 cmp "$repo_root/templates/workspace/AGENTS.md" "$fresh_root/AGENTS.md" || fail "AGENTS template mismatch"
 cmp "$repo_root/templates/workspace/.cursor/rules/commit-after-change.mdc" \
   "$fresh_root/.cursor/rules/commit-after-change.mdc" || fail "Cursor template mismatch"
-grep -q 'summary: cloned=25 verified=0 initialized=25 failed=0' "$temporary/first.out" ||
+grep -q 'summary: cloned=26 verified=0 initialized=26 failed=0' "$temporary/first.out" ||
   fail "unexpected first-run summary"
 
 printf 'https://github.com/lapismd/lapis-notes.git\n' >"$fresh_root/lapis-notes/.fake-origin"
 run_bootstrap "$fresh_root" >"$temporary/second.out"
-grep -q 'summary: cloned=0 verified=25 initialized=0 failed=0' "$temporary/second.out" ||
+grep -q 'summary: cloned=0 verified=26 initialized=0 failed=0' "$temporary/second.out" ||
   fail "rerun was not idempotent"
 
 run_bootstrap "$fresh_root" --profile all >"$temporary/all.out"
-grep -q 'summary: cloned=8 verified=25 initialized=8 failed=0' "$temporary/all.out" ||
+grep -q 'summary: cloned=8 verified=26 initialized=8 failed=0' "$temporary/all.out" ||
   fail "unexpected all-profile summary"
 for destination in jujutsu-skills jj-sample-repo; do
   [ ! -e "$fresh_root/$destination" ] || fail "all profile cloned excluded $destination"

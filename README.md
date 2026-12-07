@@ -33,8 +33,8 @@ Run every command below from `workspace-bootstrap`.
 ./bootstrap.sh
 ```
 
-The default `active` profile contains 25 application, website, maintenance,
-framework, plugin, agent, and JJ repositories. The `all` profile contains 33
+The default `active` profile contains 26 application, website, maintenance,
+framework, plugin, agent, and JJ repositories. The `all` profile contains 34
 repositories, adding the organization, automation, CI, Homebrew, Nostr, sandbox,
 and deprecated Terminal Host repositories:
 
