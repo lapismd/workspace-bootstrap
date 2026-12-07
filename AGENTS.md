@@ -23,3 +23,5 @@ dependency installation, builds, publication, or deployment.
   Permanent deletion requires an exact batch ID and explicit `--apply`.
 - Run `./scripts/verify.sh` before committing. Keep workflow actions pinned.
 - Do not add secrets, credential-bearing URLs, publishing, or deployment.
+- Onboarding a new sibling repository touches several organization inventories;
+  keep the checklist in `templates/workspace/AGENTS.md` current when one changes.

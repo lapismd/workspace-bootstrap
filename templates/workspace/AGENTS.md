@@ -51,6 +51,7 @@ parent file into a child repository.
 | `lapis-plugin-terminal`        | `@lapis-notes/lapis-plugin-terminal`                                                                                                                                                           | Lapis desktop and web                                                                               | Run `pnpm build` plus the standalone spec, check, test, and publint lanes. Then restart and validate Lapis against the rebuilt public `dist` exports.                                                                                                                |
 | `lapis-plugin-tasks`           | `@lapis-notes/lapis-plugin-tasks`                                                                                                                                                              | Lapis desktop, web, and real-App catalog                                                            | Run `pnpm build` plus the standalone spec, check, test, publint, Storybook interaction/axe, and static-build lanes. Then restart and validate Lapis against the rebuilt public `dist` exports. Hosts load it for indexing and queries; no Tasks workspace views yet. |
 | `lapis-plugin-docs`            | `@lapis-notes/lapis-plugin-docs`                                                                                                                                                               | Lapis desktop, web, and real-App catalog                                                            | Run `pnpm build` plus the standalone spec, check, test, publint, Storybook interaction/axe, and static-build lanes. Then restart and validate Lapis against the rebuilt public `dist` exports.                                                                       |
+| `lapis-plugin-contacts`            | `@lapis-notes/lapis-plugin-contacts`                                                                                                                                                               | Lapis desktop, web, and real-App catalog                                                            | Run `pnpm build` plus the standalone spec, check, test, publint, Storybook interaction/axe, and static-build lanes. Then restart and validate Lapis against the rebuilt public `dist` exports.                                                                       |
 | `spec-validator`               | `@lapismd/spec-validator`                                                                                                                                                                      | Visual Delta, Mira, Design Core, AI Host, Terminal Host, Lapis, and first-party plugin repositories | Run `pnpm build:node`, then `pnpm spec:check`.                                                                                                                                                                                                                       |
 | `jj-acp`                         | `@lapismd/jj-acp` (private; the `jj-acp` executable plus the `jj-acp-protocol`, `jj-acp-agent`, `jj-acp-runner`, `jj-acp-control`, `jj-acp-cli`, and `jj-acp-testkit` crates) | jj-store (planned agent runners)                                              | Run `pnpm build`, `pnpm spec:check`, `pnpm check`, and `pnpm test`. Then restart and validate the consumer against the rebuilt `jj-acp` binary.                                                                                                                    |
 
@@ -164,6 +165,49 @@ For a new sibling repository, add its ownership/build entry here.
 6. Commit code changes separately in each repository with Jujutsu, following
    that repository's commit policy. Never include this local guidance or local
    loader/editor configuration in a child-repository commit.
+
+## Onboarding a new repository
+
+When a new sibling repository joins the workspace, update every inventory that
+enumerates its peers in the same session. Use a merged sibling with the same
+shape (for example `lapis-plugin-docs` for a published plugin) as the pattern,
+and follow each target repository's own `AGENTS.md` and specification rules.
+
+1. Workspace clone inventory: add the repository to
+   `workspace-bootstrap/repositories.tsv` with its profiles, and update the
+   expected counts in `lib/common.sh`, `tests/`, and the README.
+2. This guide: add an ownership and refresh row above when it owns a package or
+   executable.
+3. Organization profile (`lapismd/.github`): add the README table row and any
+   public npm packages to `profile/packages.json`, then run
+   `node scripts/update-npm-status.mjs`.
+4. Dependency automation (`lapismd/dependency-automation`), for npm consumers or
+   publishers:
+   - `config/repositories.json`: add the entry in phase `pilot`, or `full` with
+     a `holdReason` when it must stay read-only.
+   - `config/completions.json`: register the exact CI and Pages workflow IDs,
+     paths, and events from `gh api repos/<owner>/<repo>/actions/workflows`.
+   - Add the repository to the `app-readiness.yml` options and owner case, and
+     to the expected list in `tests/workflows.test.mjs`.
+   - When the npm publish job lives in `ci.yml`, add the repository to the
+     notification boundary list in `scripts/prepare-consumer.mjs`.
+   - Update the mapped spec chapters, add a `spec/records/` entry and a focused
+     test.
+   - Change `tooling.json` and `channels.json` only for reviewed cohorts.
+5. Source repository, after the dependency-automation entry merges: add a
+   `notify-dependencies` job after the publish job that calls the pinned
+   `dependency-automation/.github/workflows/notify.yml`. Optionally add a
+   `dependency-completed.yml` caller for `completion.yml`, as Docs does.
+6. Organization-owner prerequisites: install the `lapismd-dependency-bot` App on
+   the repository and set the `LAPIS_DEPENDENCY_APP_PRIVATE_KEY` secret. For npm
+   publishing, configure the trusted publisher and approval environment.
+7. No change needed: `lapis-maintenance` reads dependency-automation's
+   repository list, and `lapis-autocraft` is reference-only.
+8. Check, but change only when the repository participates: the
+   `lapis-ci` version recipes, `lapis-server/scripts/configure.mjs`, and the
+   `lapis-website` plugin snapshots. To find any other list, search sibling
+   repositories for an existing peer name, excluding `node_modules`, generated
+   books, and archives.
 
 ## Standing commit request
 
