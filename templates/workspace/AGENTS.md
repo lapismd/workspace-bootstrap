@@ -23,6 +23,11 @@ inside one of the repositories below:
 3. Treat the source-ownership rule in this file as a workspace boundary that
    consumer convenience must not weaken. Otherwise, follow the stricter or more
    specific repository rule and report any real conflict.
+4. The Pull request delivery section records standing user preferences for PR
+   readiness, push, CI, and merge timing. It takes precedence over older
+   repository guidance that requires draft PRs, all local validation before
+   pushing, or holding an otherwise-ready green PR for follow-up work. Required
+   merge and release gates still apply.
 
 Do not edit or commit local loader/editor configuration unless the user
 explicitly asks for that. Change this shared file only when the user explicitly
@@ -51,7 +56,7 @@ parent file into a child repository.
 | `lapis-plugin-terminal`        | `@lapis-notes/lapis-plugin-terminal`                                                                                                                                                           | Lapis desktop and web                                                                               | Run `pnpm build` plus the standalone spec, check, test, and publint lanes. Then restart and validate Lapis against the rebuilt public `dist` exports.                                                                                                                |
 | `lapis-plugin-tasks`           | `@lapis-notes/lapis-plugin-tasks`                                                                                                                                                              | Lapis desktop, web, and real-App catalog                                                            | Run `pnpm build` plus the standalone spec, check, test, publint, Storybook interaction/axe, and static-build lanes. Then restart and validate Lapis against the rebuilt public `dist` exports. Hosts load it for indexing and queries; no Tasks workspace views yet. |
 | `lapis-plugin-docs`            | `@lapis-notes/lapis-plugin-docs`                                                                                                                                                               | Lapis desktop, web, and real-App catalog                                                            | Run `pnpm build` plus the standalone spec, check, test, publint, Storybook interaction/axe, and static-build lanes. Then restart and validate Lapis against the rebuilt public `dist` exports.                                                                       |
-| `lapis-plugin-contacts`            | `@lapis-notes/lapis-plugin-contacts`                                                                                                                                                               | Lapis desktop, web, and real-App catalog                                                            | Run `pnpm build` plus the standalone spec, check, test, publint, Storybook interaction/axe, and static-build lanes. Then restart and validate Lapis against the rebuilt public `dist` exports.                                                                       |
+| `lapis-plugin-contacts`        | `@lapis-notes/lapis-plugin-contacts`                                                                                                                                                           | Lapis desktop, web, and real-App catalog                                                            | Run `pnpm build` plus the standalone spec, check, test, publint, Storybook interaction/axe, and static-build lanes. Then restart and validate Lapis against the rebuilt public `dist` exports.                                                                       |
 | `spec-validator`               | `@lapismd/spec-validator`                                                                                                                                                                      | Visual Delta, Mira, Design Core, AI Host, Terminal Host, Lapis, and first-party plugin repositories | Run `pnpm build:node`, then `pnpm spec:check`.                                                                                                                                                                                                                       |
 | `jj-acp`                         | `@lapismd/jj-acp` (private; the `jj-acp` executable plus the `jj-acp-protocol`, `jj-acp-agent`, `jj-acp-runner`, `jj-acp-control`, `jj-acp-cli`, and `jj-acp-testkit` crates) | jj-store (planned agent runners)                                              | Run `pnpm build`, `pnpm spec:check`, `pnpm check`, and `pnpm test`. Then restart and validate the consumer against the rebuilt `jj-acp` binary.                                                                                                                    |
 
@@ -118,10 +123,11 @@ For a new sibling repository, add its ownership/build entry here.
   Storybook/Vite process or freshly built package output. A warm targeted pass
   alone does not prove startup, teardown, import, or registration behavior.
 - Keep a running before/after count for every functional, interaction, and
-  accessibility failure found. Do not push or release a broad/shared change
-  with unexplained failures in its required lanes. A demonstrably unrelated
-  pre-existing failure must be reproduced, assigned to its owner, and reported
-  separately; it is non-blocking only with explicit user acceptance.
+  accessibility failure found. Do not merge or release a broad/shared change
+  with unexplained failures in its required lanes. Early pushes for parallel
+  validation follow the delivery policy below. Reproduce unrelated pre-existing
+  failures, identify their owner, and report them in a separate follow-up when
+  the original PR's required checks and acceptance are green.
 - Visual review remains a separate, non-blocking lane unless the user makes it
   a gate. Keep changed stories `visual-pending`, do not update baselines without
   approval, and never use visual deferral to waive functional, interaction, or
@@ -215,6 +221,26 @@ To release a plugin to npm and the Lapis plugin registry (first manual publish,
 trusted publishing, approval environments, registry signing and the bots and
 repositories involved), follow
 `workspace-bootstrap/docs/plugin-publishing.md`.
+
+## Pull request delivery
+
+- Create pull requests as ready for review, not drafts, unless the user asks for
+  a draft.
+- When useful, commit and push a coherent, reviewable slice early so hosted CI
+  can run in parallel with local validation. Do not wait for every local lane to
+  finish before starting CI. Clearly report checks that are still pending or
+  failing; an early push does not claim completed validation.
+- Merge each PR promptly once its required checks and scope-specific acceptance
+  pass on the final pushed head. Use normal branch protections and verify the
+  exact head being merged.
+- Prefer separate follow-up PRs for additional improvements, unrelated failures,
+  broader test hardening, dependency refreshes, and documentation polish. Do not
+  hold an already-green, otherwise-ready PR for that additional work or
+  unnecessarily invalidate its green checks by adding it to the same branch.
+- Keep failures in the PR's own required checks or acceptance blocking. This
+  delivery preference does not waive required validation, weaken assertions, or
+  authorize bypassing branch protections. Record follow-up work and continue it
+  independently.
 
 ## Standing commit request
 
