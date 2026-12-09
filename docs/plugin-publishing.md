@@ -69,11 +69,15 @@ Contacts published 0.1.0 this way.
    file name and the environment:
 
    ```sh
-   npm trust github <package> --file ci.yml --repo lapismd/<repo> --env npm-production -y
+   npx --yes npm@12 trust github <package> --file ci.yml --repo lapismd/<repo> --env npm-production --allow-publish --allow-stage-publish -y
    ```
 
-   The npmjs.com package settings ("Trusted publisher → GitHub Actions") take
-   the same three values.
+   The registry rejects a trusted publisher that carries no permission, and
+   npm 11 sends none, so it answers `400 Bad Request` with no detail. Use npm 12
+   with the two permission flags, then check `npm trust list <package>` shows
+   `permissions: publish, stage publish`, as Contacts does. The npmjs.com
+   package settings ("Trusted publisher → GitHub Actions") take the same three
+   values and the same permissions.
 3. Do not add an `NPM_TOKEN` secret. The Contacts publish step only reports an
    inherited token if one exists; otherwise npm uses OIDC.
 4. Prove it with a changeset-driven release (next section) and check that
