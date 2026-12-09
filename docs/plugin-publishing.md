@@ -122,6 +122,63 @@ signed `.lapis-plugin` archive (Contacts LPC-REQ-034).
 - Run a dry run (`dry_run: true`) after setting up the environments and
   secrets, before the first real submission.
 
+### Registry icon and logo
+
+Every `registry.json` carries an `appearance` block that the registry validates
+(first-party rule: `lapis-plugins` LP-SPEC-030).
+
+- `icon` is a glyph name from the registry allowlist: the `iconName` enum in
+  `plugin-registry/schemas/plugin-source.schema.json`, the matching enum in
+  `plugin-media.schema.json` and the icon map in
+  `src/components/PluginIdentity.astro`. A test keeps the three identical. A
+  glyph that is not listed fails the registry sync with the error
+  `/appearance/icon must be equal to one of the allowed values`. Add the glyph
+  to all three in `plugin-registry` first (Workflows added `workflow` this
+  way), then submit. Release assets that are already signed stay valid.
+- `accent` is a six-digit hex colour that matches the blue in the logo.
+- `logo` points `images.light` and `images.dark` at
+  `registry-assets/icon-light.png` and `registry-assets/icon-dark.png`. Each is
+  a square RGBA PNG on a transparent background, 256×256 by convention (the
+  audit accepts square images from 64 to 1024 pixels and at most 512 KiB). Its
+  `alt` text describes the image in at most 120 characters.
+- Light variant: slate-gray `#52646D` outline, pale blue-gray `#F0F4F8` fill and
+  one electric blue accent. Dark variant: the same drawing with a `#23282D`
+  fill, a `#A8B2BB` outline and a `#3F9CFF` accent. The Contacts and Tasks
+  `registry-assets/icon-*.png` files are the reference for the style.
+- The registry reads logos from the published source commit, so a new logo
+  ships in the next patch release and does not change a version that was
+  already submitted.
+
+To draw a new logo, fill in the two bracketed parts of this prompt and ask an
+image model for the light variant. Then redraw the dark variant with the dark
+palette above, or ask for it with the dark fill and outline colours. Review
+both at 256×256 before committing.
+
+```text
+A minimalist flat UI app icon of [OBJECT/CONCEPT DESCRIPTION], clean modern
+vector illustration style.
+
+Centered composition of a vector icon:
+The icon depicts [SPECIFIC DESCRIPTION OF SUBJECT, e.g., an index address book
+with three stacked tabs].
+Built with uniform, medium-weight rounded strokes in medium slate-gray
+(#52646D) with smooth rounded corners and rounded line caps throughout.
+Filled with a pale neutral light blue-gray tint (#F0F4F8), matching a subtle UI
+element aesthetic.
+Features exactly one prominent bright electric blue (#007BFF) focal accent:
+[SPECIFIC BLUE ACCENT, e.g., the middle index tab and circular user avatar
+boundary].
+Internal details feature simplified, rounded abstract horizontal placeholder
+lines in muted slate-gray representing content.
+
+Geometric, flat 2D vector style, orthographic front-facing view, 1:1 centered
+aspect ratio, generous padding filling 70% of the frame.
+Strictly NO gradients, NO drop shadows, NO bevels, NO 3D perspective, NO
+textured background, NO borders or bounding boxes.
+Completely isolated on a transparent background. Absolutely NO text, words,
+letters, or typography.
+```
+
 ## 6. Repositories and bots touched for Contacts
 
 | Where | What | Reference |
