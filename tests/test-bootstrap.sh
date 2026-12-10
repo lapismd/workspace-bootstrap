@@ -92,7 +92,7 @@ done
 active_count=$(printf '%s\n' "$list_output" | awk 'NR > 1 { count++ } END { print count + 0 }')
 [ "$active_count" -eq 26 ] || fail "active list count was $active_count"
 all_count=$(cd "$repo_root" && ./bootstrap.sh --profile all --list | awk 'NR > 1 { count++ } END { print count + 0 }')
-[ "$all_count" -eq 34 ] || fail "all list count was $all_count"
+[ "$all_count" -eq 35 ] || fail "all list count was $all_count"
 
 dry_root=$temporary/dry
 mkdir "$dry_root"
@@ -131,7 +131,7 @@ grep -q 'summary: cloned=0 verified=26 initialized=0 failed=0' "$temporary/secon
   fail "rerun was not idempotent"
 
 run_bootstrap "$fresh_root" --profile all >"$temporary/all.out"
-grep -q 'summary: cloned=8 verified=26 initialized=8 failed=0' "$temporary/all.out" ||
+grep -q 'summary: cloned=9 verified=26 initialized=9 failed=0' "$temporary/all.out" ||
   fail "unexpected all-profile summary"
 for destination in jujutsu-skills jj-sample-repo; do
   [ ! -e "$fresh_root/$destination" ] || fail "all profile cloned excluded $destination"
